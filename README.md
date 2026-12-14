@@ -21,8 +21,9 @@ Existe desigualdad de acceso a servicios financieros. En algunos municipios hay 
 
 | Conjunto de datos | Institución | Periodo | Archivo |
 |---|---|---|---|
-| Base de Datos de Inclusión Financiera (hoja "BD Infraestructura Mun") | CNBV | Cierre a marzo 2026 | `datos/originales/Base_de_Datos_de_Inclusion_Financiera_202603.xlsx` |
-| Áreas Geoestadísticas Municipales, Estado de México (Marco Geoestadístico) | INEGI | Diciembre de 2025 | `datos/originales/mgem_15.json` |
+| Base de Datos de Inclusión Financiera (hoja "BD Infraestructura Mun") | CNBV | Cierre a marzo 2026 | `Datos/Originales/Base_de_Datos_de_Inclusion_Financiera_202603.xlsx` |
+| Áreas Geoestadísticas Municipales, Estado de México (Marco Geoestadístico) | INEGI | Diciembre de 2025 | `Datos/Originales/mgem_15.json` |
+| Documento de apoyo: Reporte Trimestral de Inclusión Financiera, datos al 1T 2026 | CNBV | septiembre 2026 | `Datos/Originales/ReporteTrimestralBDIF_202603.pdf` |
 
 Enlaces de consulta:
 - CNBV: https://www.gob.mx/cnbv/acciones-y-programas/bases-de-datos-de-inclusion-financiera
