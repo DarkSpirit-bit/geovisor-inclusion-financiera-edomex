@@ -39,14 +39,16 @@ Huellas SHA-256 de los archivos originales:
 La suma de los 2,479 municipios de la base coincide con los totales nacionales del Reporte Trimestral de la CNBV (17,612 sucursales, 69,810 cajeros automáticos, 65,316 corresponsales y 1,415,931 terminales punto de venta). Las 125 claves y nombres de los municipios del Estado de México coinciden entre la base de la CNBV y el mapa del INEGI.
 
 ## Estructura del repositorio
-- `datos/originales/`: archivos descargados, sin modificar.
+- `Datos/Originales/`: archivos descargados, sin modificar.
+- `Datos/Limpios/`: tabla limpia (`edomex_inclusion_limpio.csv`) y bitácora de la limpieza.
+- `Codigo/`: cuaderno de limpieza (`limpieza_reto150.ipynb`).
 - `docs/`: documentación y fichas de trazabilidad (se agregará).
 - `README.md`: este archivo.
 
 ## Estado del proyecto
 - [x] Paso 1: alcance y repositorio
 - [x] Paso 2: datos y fichas de trazabilidad
-- [ ] Paso 3: limpieza
+- [x] Paso 3: limpieza
 - [ ] Paso 4: indicadores y línea base
 - [ ] Paso 5: problema y método
 - [ ] Paso 6: diseño
