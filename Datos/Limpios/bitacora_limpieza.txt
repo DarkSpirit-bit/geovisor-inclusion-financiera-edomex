@@ -1,0 +1,11 @@
+Bitácora de limpieza - Reto 150 (Estado de México)
+1. Base_de_Datos_de_Inclusion_Financiera_202603.xlsx: 7563869 bytes, huella SHA-256 verificada
+2. mgem_15.json: 4788888 bytes, huella SHA-256 verificada
+3. Hoja 'BD Infraestructura Mun' leída: 2491 filas x 48 columnas
+4. Columnas seleccionadas por su nombre de encabezado (no por posición): cve_mun, cve_edo, estado, municipio, pob_total_cnbv, pob_adulta, tipo_poblacion, rezago_social, corresponsales, sucursales, cajeros, tpv
+5. Columnas numéricas convertidas a número sin perder datos
+6. Filtro: Estado de México (clave 15) -> 125 municipios de 2479 en el país
+7. Control de calidad CNBV: 125 municipios, claves 15001 a 15125 sin repetir, sin vacíos, sin negativos y sin población adulta en cero
+8. Mapa INEGI leído: 125 municipios; población Censo 2020 total = 16,992,418
+9. Unión por clave de municipio: 125 de 125 coinciden en clave y en nombre
+10. Tabla limpia guardada: salida/edomex_inclusion_limpio.csv (125 filas, 12 columnas)

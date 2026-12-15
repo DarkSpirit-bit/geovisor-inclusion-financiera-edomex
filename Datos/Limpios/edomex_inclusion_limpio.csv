@@ -1,0 +1,126 @@
+﻿cve_mun,municipio,tipo_poblacion,rezago_social,pob_total_cnbv,pob_adulta,pob_total_censo2020,dif_pob_pct,sucursales,cajeros,corresponsales,tpv
+15001,Acambay de Ruíz Castañeda,Urbano,Medio,70467,51111,67872,3.82,12,22,15,274
+15002,Acolman,Urbano,Muy bajo,193126,150097,171507,12.61,8,29,61,270
+15003,Aculco,Semi-urbano,Bajo,48776,36135,49266,-0.99,6,10,11,110
+15004,Almoloya de Alquisiras,Semi-urbano,Bajo,15714,11438,15333,2.48,2,2,7,20
+15005,Almoloya de Juárez,Urbano,Bajo,169703,125515,174587,-2.8,10,24,59,190
+15006,Almoloya del Río,En transición,Muy bajo,13591,10176,12694,7.07,1,3,5,6
+15007,Amanalco,Semi-urbano,Medio,23587,17024,23675,-0.37,3,5,4,8
+15008,Amatepec,Semi-urbano,Bajo,23887,17804,25244,-5.38,3,6,6,32
+15009,Amecameca,Urbano,Muy bajo,55920,43380,53441,4.64,9,34,22,227
+15010,Apaxco,Semi-urbano,Muy bajo,34117,26024,31898,6.96,6,19,13,108
+15011,Atenco,Urbano,Muy bajo,88495,66342,75489,17.23,2,7,12,98
+15012,Atizapán,En transición,Bajo,14137,10321,12984,8.88,2,3,9,36
+15013,Atizapán de Zaragoza,Semi-metrópoli,Muy bajo,527144,433435,523674,0.66,63,255,266,3394
+15014,Atlacomulco,Urbano,Bajo,115636,85675,109384,5.72,26,84,71,1598
+15015,Atlautla,Semi-urbano,Bajo,33321,25093,31900,4.45,1,3,7,29
+15016,Axapusco,Semi-urbano,Muy bajo,30838,23221,29128,5.87,1,2,11,39
+15017,Ayapango,En transición,Muy bajo,10135,7689,10053,0.82,0,2,2,15
+15018,Calimaya,Urbano,Muy bajo,74918,56571,68489,9.39,4,17,29,189
+15019,Capulhuac,Semi-urbano,Muy bajo,38187,28835,36921,3.43,1,5,16,48
+15020,Coacalco de Berriozábal,Semi-metrópoli,Muy bajo,300339,249087,293444,2.35,33,138,145,2135
+15021,Coatepec Harinas,Semi-urbano,Bajo,38008,26558,38643,-1.64,4,10,13,33
+15022,Cocotitlán,Semi-urbano,Muy bajo,15772,12080,15107,4.4,1,3,4,42
+15023,Coyotepec,Semi-urbano,Muy bajo,41028,30948,40885,0.35,3,5,8,76
+15024,Cuautitlán,Urbano,Muy bajo,203025,161351,178847,13.52,22,135,92,1502
+15025,Chalco,Semi-metrópoli,Muy bajo,458410,351110,400057,14.59,34,128,148,1456
+15026,Chapa de Mota,Semi-urbano,Bajo,33762,24704,31737,6.38,2,6,6,62
+15027,Chapultepec,En transición,Muy bajo,13938,10443,12772,9.13,1,3,4,14
+15028,Chiautla,Semi-urbano,Muy bajo,30703,23694,30045,2.19,3,3,18,87
+15029,Chicoloapan,Urbano,Muy bajo,193341,147970,200750,-3.69,11,45,76,561
+15030,Chiconcuac,Semi-urbano,Muy bajo,29404,22319,27692,6.18,6,14,18,217
+15031,Chimalhuacán,Semi-metrópoli,Muy bajo,726852,552712,705193,3.07,23,101,153,1157
+15032,Donato Guerra,Semi-urbano,Medio,41576,28337,37436,11.06,4,3,3,15
+15033,Ecatepec de Morelos,Metrópoli,Muy bajo,1661995,1347146,1645352,1.01,107,584,525,11059
+15034,Ecatzingo,En transición,Bajo,11533,8353,10827,6.52,2,4,0,3
+15035,Huehuetoca,Urbano,Muy bajo,215654,157206,163244,32.11,11,80,60,423
+15036,Hueypoxtla,Semi-urbano,Bajo,49435,37183,46757,5.73,4,7,10,48
+15037,Huixquilucan,Semi-metrópoli,Muy bajo,303210,242991,284965,6.4,53,182,120,4203
+15038,Isidro Fabela,En transición,Bajo,11993,8898,11929,0.54,2,2,5,10
+15039,Ixtapaluca,Semi-metrópoli,Muy bajo,580081,453171,542211,6.98,41,166,177,1541
+15040,Ixtapan de la Sal,Semi-urbano,Bajo,38569,28551,36911,4.49,7,20,26,165
+15041,Ixtapan del Oro,En transición,Medio,6285,4409,6475,-2.93,2,3,2,2
+15042,Ixtlahuaca,Urbano,Bajo,166681,125462,160139,4.09,17,59,49,401
+15043,Xalatlaco,Semi-urbano,Bajo,31646,23304,30687,3.13,2,3,4,23
+15044,Jaltenco,Semi-urbano,Muy bajo,28722,22726,28217,1.79,1,4,8,47
+15045,Jilotepec,Urbano,Bajo,87884,67060,87671,0.24,16,65,36,489
+15046,Jilotzingo,Semi-urbano,Muy bajo,20640,15637,19877,3.84,2,3,9,112
+15047,Jiquipilco,Urbano,Bajo,80128,57895,76826,4.3,5,6,13,67
+15048,Jocotitlán,Urbano,Bajo,73439,55500,69264,6.03,5,18,32,166
+15049,Joquicingo,Semi-urbano,Bajo,16548,11972,15428,7.26,1,4,6,12
+15050,Juchitepec,Semi-urbano,Bajo,28911,21467,27116,6.62,3,8,8,29
+15051,Lerma,Urbano,Muy bajo,188812,143494,170327,10.85,20,158,76,1574
+15052,Malinalco,Semi-urbano,Bajo,29382,21889,28155,4.36,4,11,10,80
+15053,Melchor Ocampo,Urbano,Muy bajo,65700,50052,61220,7.32,2,10,27,103
+15054,Metepec,Urbano,Muy bajo,257726,211902,242307,6.36,53,240,185,4675
+15055,Mexicaltzingo,En transición,Muy bajo,14952,11368,13807,8.29,1,6,8,69
+15056,Morelos,Semi-urbano,Medio,35595,25598,33164,7.33,6,9,8,15
+15057,Naucalpan de Juárez,Semi-metrópoli,Muy bajo,824278,668637,834434,-1.22,148,650,372,18591
+15058,Nezahualcóyotl,Metrópoli,Muy bajo,1108350,912245,1077208,2.89,79,330,260,4642
+15059,Nextlalpan,Urbano,Muy bajo,70716,51396,57082,23.88,1,4,34,141
+15060,Nicolás Romero,Semi-metrópoli,Muy bajo,465207,360505,430601,8.04,20,85,131,1059
+15061,Nopaltepec,En transición,Muy bajo,11066,8405,10351,6.91,1,2,9,17
+15062,Ocoyoacac,Urbano,Muy bajo,77220,59558,72103,7.1,5,32,39,434
+15063,Ocuilan,Semi-urbano,Bajo,38343,27224,36223,5.85,3,4,13,19
+15064,El Oro,Semi-urbano,Bajo,36529,26936,36937,-1.1,5,8,12,44
+15065,Otumba,Semi-urbano,Muy bajo,37662,28915,36331,3.66,4,8,21,97
+15066,Otzoloapan,En transición,Bajo,6423,4505,4891,31.32,1,4,0,2
+15067,Otzolotepec,Urbano,Bajo,93824,70005,88783,5.68,5,10,27,118
+15068,Ozumba,Semi-urbano,Bajo,32504,24480,30785,5.58,6,7,10,67
+15069,Papalotla,En transición,Muy bajo,5213,4041,4862,7.22,1,2,2,5
+15070,La Paz,Semi-metrópoli,Muy bajo,312652,238311,304088,2.82,24,102,88,862
+15071,Polotitlán,Semi-urbano,Muy bajo,15974,12026,14985,6.6,3,7,13,86
+15072,Rayón,Semi-urbano,Muy bajo,17171,12812,15972,7.51,3,10,4,29
+15073,San Antonio la Isla,Semi-urbano,Muy bajo,38406,28350,31962,20.16,2,11,12,90
+15074,San Felipe del Progreso,Urbano,Medio,157206,109751,144924,8.47,16,21,40,178
+15075,San Martín de las Pirámides,Semi-urbano,Muy bajo,31366,24304,29182,7.48,2,3,17,120
+15076,San Mateo Atenco,Urbano,Muy bajo,106118,80808,97418,8.93,9,43,67,916
+15077,San Simón de Guerrero,En transición,Bajo,7532,5404,6692,12.55,0,2,0,1
+15078,Santo Tomás,En transición,Bajo,9731,7155,9729,0.02,1,3,1,5
+15079,Soyaniquilpan de Juárez,Semi-urbano,Bajo,15299,11482,14323,6.81,1,5,6,44
+15080,Sultepec,Semi-urbano,Medio,23111,16048,24145,-4.28,2,4,2,14
+15081,Tecámac,Semi-metrópoli,Muy bajo,628310,482156,547503,14.76,40,176,255,2848
+15082,Tejupilco,Urbano,Bajo,82856,58197,79282,4.51,9,21,19,179
+15083,Temamatla,Semi-urbano,Muy bajo,15468,11393,14130,9.47,3,8,4,42
+15084,Temascalapa,Semi-urbano,Muy bajo,46238,34786,43593,6.07,3,5,14,36
+15085,Temascalcingo,Urbano,Bajo,68863,51274,66414,3.69,10,19,14,103
+15086,Temascaltepec,Semi-urbano,Medio,39148,27670,35014,11.81,5,6,3,14
+15087,Temoaya,Urbano,Bajo,106529,76536,105766,0.72,11,21,34,111
+15088,Tenancingo,Urbano,Bajo,111507,82427,104677,6.52,12,36,48,362
+15089,Tenango del Aire,En transición,Muy bajo,9903,7452,11359,-12.82,1,4,4,15
+15090,Tenango del Valle,Urbano,Bajo,94501,69371,90518,4.4,7,23,28,213
+15091,Teoloyucan,Urbano,Muy bajo,65239,49594,65459,-0.34,4,19,28,269
+15092,Teotihuacán,Urbano,Muy bajo,60698,47003,58507,3.74,9,34,30,307
+15093,Tepetlaoxtoc,Semi-urbano,Muy bajo,34550,26317,32564,6.1,2,6,9,26
+15094,Tepetlixpa,Semi-urbano,Bajo,21401,16308,20500,4.4,2,5,5,52
+15095,Tepotzotlán,Urbano,Muy bajo,111593,87388,103696,7.62,7,51,58,453
+15096,Tequixquiac,Semi-urbano,Muy bajo,41700,32154,39489,5.6,3,6,13,121
+15097,Texcaltitlán,Semi-urbano,Bajo,18584,12859,18482,0.55,2,6,5,25
+15098,Texcalyacac,En transición,Muy bajo,6071,4579,5736,5.84,1,2,1,3
+15099,Texcoco,Urbano,Muy bajo,299711,235734,277562,7.98,43,190,122,1883
+15100,Tezoyuca,Urbano,Bajo,54435,41091,47044,15.71,2,5,13,112
+15101,Tianguistenco,Urbano,Bajo,89512,66664,84259,6.23,12,65,39,280
+15102,Timilpan,Semi-urbano,Bajo,17137,13060,16414,4.4,2,7,4,35
+15103,Tlalmanalco,Urbano,Muy bajo,50757,39817,49196,3.17,2,15,13,74
+15104,Tlalnepantla de Baz,Semi-metrópoli,Muy bajo,702492,587023,672202,4.51,98,502,357,8716
+15105,Tlatlaya,Semi-urbano,Bajo,30175,22448,31762,-5.0,5,6,6,18
+15106,Toluca,Semi-metrópoli,Muy bajo,955421,745331,910608,4.92,116,659,491,9018
+15107,Tonatico,En transición,Muy bajo,13480,10393,12912,4.4,1,3,6,40
+15108,Tultepec,Urbano,Muy bajo,164936,129333,157645,4.62,7,47,72,468
+15109,Tultitlán,Semi-metrópoli,Muy bajo,519205,420433,516341,0.55,29,200,213,1700
+15110,Valle de Bravo,Urbano,Muy bajo,59977,45107,61590,-2.62,14,66,42,816
+15111,Villa de Allende,Urbano,Medio,55274,38884,53275,3.75,6,7,6,28
+15112,Villa del Carbón,Urbano,Medio,54714,39838,51498,6.24,7,14,16,98
+15113,Villa Guerrero,Urbano,Bajo,72080,50892,69086,4.33,6,14,40,105
+15114,Villa Victoria,Urbano,Alto,111107,76486,108196,2.69,13,17,21,108
+15115,Xonacatlán,Urbano,Muy bajo,57713,43348,54633,5.64,3,18,28,406
+15116,Zacazonapan,En transición,Bajo,5744,4005,5109,12.43,0,5,1,10
+15117,Zacualpan,En transición,Medio,12894,9319,13522,-4.64,1,4,5,3
+15118,Zinacantepec,Urbano,Muy bajo,220820,166239,203872,8.31,10,51,75,661
+15119,Zumpahuacán,Semi-urbano,Medio,20032,14038,18833,6.37,1,2,2,7
+15120,Zumpango,Semi-metrópoli,Muy bajo,325263,239074,280455,15.98,26,142,115,1026
+15121,Cuautitlán Izcalli,Semi-metrópoli,Muy bajo,577862,477869,555163,4.09,62,391,242,4551
+15122,Valle de Chalco Solidaridad,Semi-metrópoli,Muy bajo,379834,291828,391731,-3.04,15,57,134,919
+15123,Luvianos,Semi-urbano,Medio,29610,20995,28822,2.73,3,7,8,33
+15124,San José del Rincón,Urbano,Alto,106772,73245,100082,6.68,9,12,11,49
+15125,Tonanitla,Semi-urbano,Muy bajo,17025,12787,14883,14.39,0,1,18,34
