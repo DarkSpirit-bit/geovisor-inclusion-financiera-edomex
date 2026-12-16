@@ -41,7 +41,8 @@ La suma de los 2,479 municipios de la base coincide con los totales nacionales d
 ## Estructura del repositorio
 - `Datos/Originales/`: archivos descargados, sin modificar.
 - `Datos/Limpios/`: tabla limpia (`edomex_inclusion_limpio.csv`) y bitácora de la limpieza.
-- `Codigo/`: cuaderno de limpieza (`limpieza_reto150.ipynb`).
+- `Datos/Resultados/`: indicadores por municipio, resumen de la línea base y bitácora de los pasos 3 y 4.
+- `Codigo/`: cuaderno de limpieza e indicadores (`limpieza_reto150.ipynb`).
 - `docs/`: documentación y fichas de trazabilidad (se agregará).
 - `README.md`: este archivo.
 
@@ -49,7 +50,7 @@ La suma de los 2,479 municipios de la base coincide con los totales nacionales d
 - [x] Paso 1: alcance y repositorio
 - [x] Paso 2: datos y fichas de trazabilidad
 - [x] Paso 3: limpieza
-- [ ] Paso 4: indicadores y línea base
+- [x] Paso 4: indicadores y línea base
 - [ ] Paso 5: problema y método
 - [ ] Paso 6: diseño
 - [ ] Paso 7: construcción del geovisor
