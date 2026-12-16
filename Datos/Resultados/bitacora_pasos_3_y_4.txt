@@ -1,0 +1,19 @@
+Bitácora - Reto 150 (Estado de México)
+1. Base_de_Datos_de_Inclusion_Financiera_202603.xlsx: 7563869 bytes, huella SHA-256 verificada
+2. mgem_15.json: 4788888 bytes, huella SHA-256 verificada
+3. Hoja 'BD Infraestructura Mun' leída: 2491 filas x 48 columnas
+4. Columnas seleccionadas por su nombre de encabezado (no por posición): cve_mun, cve_edo, estado, municipio, pob_total_cnbv, pob_adulta, tipo_poblacion, rezago_social, corresponsales, sucursales, cajeros, tpv
+5. Columnas numéricas convertidas a número sin perder datos
+6. Filtro: Estado de México (clave 15) -> 125 municipios de 2479 en el país
+7. Control de calidad CNBV: 125 municipios, claves 15001 a 15125 sin repetir, sin vacíos, sin negativos y sin población adulta en cero
+8. Mapa INEGI leído: 125 municipios; población Censo 2020 total = 16,992,418
+9. Unión por clave de municipio: 125 de 125 coinciden en clave y en nombre
+10. Tabla limpia guardada: salida/edomex_inclusion_limpio.csv (125 filas, 12 columnas)
+11. Indicadores calculados por municipio (por cada 10 mil adultos): sucursales, cajeros, corresponsales y total
+12. Estado de México completo: 15,300 puntos / 13,906,481 adultos = 11.00 por cada 10 mil adultos
+13. Línea base nacional: 14.83; Estado de México 11.00 (26% menos); posición 2 de 32 (1 = menor cobertura)
+14. Municipios del Edomex: media 10.1, mediana 9.1, mínimo 3.2 (Atenco), máximo 27.0 (Valle de Bravo)
+15. Municipios sin sucursal: 4; sin cajero: 0; sin corresponsales: 3; sin ningún punto: 0
+16. Sensibilidad (Censo 2020 vs población de la CNBV): Spearman = 0.983; coinciden 9 de los 10 y 19 de los 20 municipios con menor cobertura
+17. Tabla de indicadores guardada: salida/edomex_indicadores.csv (125 filas, 17 columnas)
+18. Resumen de la línea base guardado: salida/linea_base_resumen.csv
