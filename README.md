@@ -52,7 +52,7 @@ La suma de los 2,479 municipios de la base coincide con los totales nacionales d
 - [x] Paso 3: limpieza
 - [x] Paso 4: indicadores y línea base
 - [x] Paso 5: problema y método
-- [ ] Paso 6: diseño
+- [x] Paso 6: diseño
 - [ ] Paso 7: construcción del geovisor
 - [ ] Paso 8: pruebas
 - [ ] Paso 9: publicación y documentación
