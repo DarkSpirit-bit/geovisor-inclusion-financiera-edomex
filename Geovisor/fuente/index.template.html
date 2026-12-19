@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geovisor de inclusión financiera · Estado de México</title>
+<meta name="description" content="Mapa interactivo de los puntos de acceso a servicios financieros (sucursales, cajeros automáticos y corresponsales) por cada 10 mil adultos en los 125 municipios del Estado de México. Datos: CNBV 1T 2026 e INEGI.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="__SRI_CSS__" crossorigin="">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#0F172A;background:#E6E9ED}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+header{background:#611232;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;font-weight:700}
+header p{margin:2px 0 0;font-size:13px;color:#F3DDE5}
+#descargar{min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:8px;background:#fff;color:#611232;font-size:14px;font-weight:700;cursor:pointer}
+main{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px 24px}
+.card{background:#fff;border:2px solid #611232;border-radius:10px;overflow:hidden}
+.card>h2,.card>label{display:block;margin:0;padding:8px 12px;background:#F6E9EE;border-bottom:2px solid #611232;font-size:13px;font-weight:700;color:#611232}
+.card .cuerpo{padding:12px}
+#mapa-card{padding:12px;display:flex;flex-direction:column;gap:12px}
+#tipos{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid #6B7280;background:#fff;color:#0F172A;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:#611232;background:#611232;color:#fff;font-weight:600}
+#mapa-caja{position:relative}
+#mapa{height:640px;border:1px solid #6B7280;border-radius:8px;background:#E4E8EC}
+#leyenda{position:absolute;left:12px;bottom:28px;z-index:500;background:#fff;border:1px solid #6B7280;border-radius:8px;padding:10px 12px;font-size:12px;color:#334155}
+#leyenda .fila{display:flex;align-items:center;gap:6px;margin-top:6px}
+#leyenda .sw{width:28px;height:14px;display:inline-block}
+#aviso{display:none;margin:0;padding:8px 12px;border-radius:8px;background:#FFF6D6;border:2px solid #F2B705;font-size:13px}
+.panel{display:flex;flex-direction:column;gap:14px}
+#buscar{width:100%;min-height:44px;padding:0 12px;border:2px solid #6B7280;border-radius:8px;font-size:14px;font-family:inherit}
+#mensaje-busqueda{min-height:18px;margin-top:6px;font-size:12px;color:#9B1C1C}
+.barra{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.barra .et{width:74px}
+.barra .b{height:14px;border-radius:3px}
+.nota{font-size:12px;color:#475569;margin-top:8px}
+#seleccion-card{border:3px solid #F2B705}
+#seleccion-card>h2{background:#FFF6D6;border-bottom:3px solid #F2B705}
+.cifras{display:flex;justify-content:space-between;text-align:center;font-size:13px;margin-top:8px}
+.cifras strong{display:block;font-size:18px}
+#ranking{margin:0;padding:6px 12px 10px 34px;font-size:13px}
+#ranking li{line-height:26px}
+#ranking button{background:none;border:0;padding:0;font-size:13px;color:#0F172A;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:#C9708F}
+footer{padding:0 24px 16px;font-size:12px;color:#475569}
+noscript p{margin:16px 24px;padding:12px;background:#FFF6D6;border:2px solid #F2B705;border-radius:8px}
+.leaflet-tooltip{font-size:13px}
+@media (max-width:900px){main{grid-template-columns:1fr;padding:12px}#mapa{height:460px}header{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>Geovisor de inclusión financiera · Estado de México</h1>
+<p>Puntos de acceso por cada 10 mil adultos · cierre a marzo 2026 · 125 municipios</p>
+</div>
+<button id="descargar" type="button">Descargar datos (CSV)</button>
+</header>
+<noscript><p>Este geovisor necesita JavaScript para mostrar el mapa.</p></noscript>
+<main>
+<section id="mapa-card" class="card" aria-label="Mapa por municipio">
+<div id="tipos" role="group" aria-label="Tipo de punto de acceso"></div>
+<p id="aviso" role="status"></p>
+<div id="mapa-caja">
+<div id="mapa" role="region" aria-label="Mapa de los municipios del Estado de México"></div>
+<div id="leyenda" aria-live="polite"></div>
+</div>
+</section>
+<aside class="panel">
+<div class="card"><label for="buscar">Buscar municipio</label>
+<div class="cuerpo"><input id="buscar" type="text" list="lista-municipios" autocomplete="off" placeholder="Por ejemplo: Atenco"><datalist id="lista-municipios"></datalist><div id="mensaje-busqueda" role="status"></div></div></div>
+<div class="card"><h2>Estado de México frente al nivel nacional</h2>
+<div class="cuerpo"><div class="barra"><span class="et">Estado</span><span class="b" id="barra-estado" style="background:#9B2D57"></span><strong id="val-estado"></strong></div>
+<div class="barra"><span class="et">Nacional</span><span class="b" id="barra-nacional" style="background:#6B7280;width:100%"></span><strong id="val-nacional"></strong></div>
+<div class="nota" id="texto-comparacion"></div></div></div>
+<div class="card" id="seleccion-card"><h2 id="seleccion-titulo">Municipio seleccionado</h2>
+<div class="cuerpo" id="seleccion-cuerpo" aria-live="polite"></div></div>
+<div class="card"><h2 id="ranking-titulo">10 municipios con menor cobertura</h2><ol id="ranking"></ol></div>
+</aside>
+</main>
+<footer>Fuentes: CNBV, Bases de datos de inclusión financiera, 1T 2026; INEGI, Marco Geoestadístico, diciembre de 2025; fondo: © OpenStreetMap. Proyecto académico; no representa una postura oficial de la CNBV, del INEGI ni de OpenStreetMap.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="__SRI_JS__" crossorigin=""></script>
+<script>
+(function () {
+  'use strict';
+  var DATOS = __DATA__;
+  var NACIONAL = 14.83;       // puntos por 10 mil adultos en el país (cuaderno, celda 8; reporte CNBV: 14.8)
+  var POSICION = 2;           // lugar del estado entre 32 entidades (1 = menor cobertura; cuaderno, celda 8)
+  var COLORES = ['#611232', '#9B2D57', '#C9708F', '#E8B4C4', '#FBEFF3'];   // 0 = menor cobertura
+  var TIPOS = [
+    { id: 'total', texto: 'Total', campo: 'ind_total', nombre: 'total de puntos de acceso' },
+    { id: 'sucursales', texto: 'Sucursales', campo: 'ind_sucursales', nombre: 'sucursales' },
+    { id: 'cajeros', texto: 'Cajeros automáticos', campo: 'ind_cajeros', nombre: 'cajeros automáticos' },
+    { id: 'corresponsales', texto: 'Corresponsales', campo: 'ind_corresponsales', nombre: 'corresponsales' }
+  ];
+  var estado = { tipo: TIPOS[0], seleccion: null, quiebres: [] };
+  var capas = {};
+  var mapa = null, capa = null;
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n, d) { return Number(n).toFixed(d === undefined ? 1 : d); }
+  function miles(n) { return Number(n).toLocaleString('es-MX'); }
+  function normaliza(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+  function props() { return DATOS.features.map(function (f) { return f.properties; }); }
+  function porClave(cve) { return props().filter(function (p) { return p.cve_mun === cve; })[0]; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---- Clases de color (cinco grupos con casi el mismo número de municipios) ----
+  function quiebres(valores) {
+    var s = valores.slice().sort(function (a, b) { return a - b; }), q = [];
+    [0.2, 0.4, 0.6, 0.8].forEach(function (p) {
+      var v = s[Math.floor(p * (s.length - 1))];
+      if (q.indexOf(v) === -1) q.push(v);
+    });
+    return q;
+  }
+  function claseColor(valor, q) {
+    var i = 0;
+    while (i < q.length && valor > q[i]) i++;
+    var n = q.length + 1;
+    return n === 1 ? 2 : Math.round(i * 4 / (n - 1));
+  }
+  function colorDe(p) { return COLORES[claseColor(p[estado.tipo.campo], estado.quiebres)]; }
+
+  // ---- Mapa ----
+  function estilo(f) {
+    var sel = estado.seleccion === f.properties.cve_mun;
+    return { fillColor: colorDe(f.properties), fillOpacity: 0.82, color: sel ? '#F2B705' : '#FFFFFF', weight: sel ? 4 : 1 };
+  }
+  function textoTooltip(p) {
+    return '<strong>' + esc(p.municipio) + '</strong><br>' + fmt(p[estado.tipo.campo]) + ' (' + estado.tipo.nombre + ' por 10 mil adultos)';
+  }
+  function repintar() {
+    estado.quiebres = quiebres(props().map(function (p) { return p[estado.tipo.campo]; }));
+    Object.keys(capas).forEach(function (k) {
+      var l = capas[k];
+      l.setStyle(estilo(l.feature));
+      l.setTooltipContent(textoTooltip(l.feature.properties));
+    });
+    if (estado.seleccion !== null && capas[estado.seleccion]) capas[estado.seleccion].bringToFront();
+    leyenda();
+    ranking();
+  }
+  function leyenda() {
+    var v = props().map(function (p) { return p[estado.tipo.campo]; });
+    var sw = COLORES.map(function (c) { return '<span class="sw" style="background:' + c + (c === '#FBEFF3' ? ';border:1px solid #6B7280' : '') + '"></span>'; }).join('');
+    $('leyenda').innerHTML = '<div><strong>Puntos por 10 mil adultos</strong><br>' + estado.tipo.nombre + '</div>' +
+      '<div class="fila"><span>Menor (' + fmt(Math.min.apply(null, v)) + ')</span>' + sw + '<span>Mayor (' + fmt(Math.max.apply(null, v)) + ')</span></div>' +
+      '<div style="margin-top:6px">Más oscuro = menor cobertura</div>';
+  }
+
+  // ---- Paneles ----
+  function comparacion() {
+    var P = props(), pts = 0, ad = 0;
+    P.forEach(function (p) { pts += p.puntos_total; ad += p.pob_adulta; });
+    var e = pts / ad * 10000;
+    $('val-estado').textContent = fmt(e, 2);
+    $('val-nacional').textContent = fmt(NACIONAL, 2);
+    $('barra-estado').style.width = Math.round(e / NACIONAL * 100) * 0.7 + '%';
+    $('barra-nacional').style.width = '70%';
+    $('texto-comparacion').textContent = Math.round((1 - e / NACIONAL) * 100) + '% menos que el nivel nacional · ' + POSICION + '.º lugar entre 32 entidades con menor cobertura';
+    return e;
+  }
+  function tarjeta() {
+    var cuerpo = $('seleccion-cuerpo');
+    if (estado.seleccion === null) {
+      $('seleccion-titulo').textContent = 'Municipio seleccionado';
+      cuerpo.innerHTML = '<div class="nota" style="margin:0">Elige un municipio en el mapa, búscalo o toca uno del ranking.</div>';
+      return;
+    }
+    var p = porClave(estado.seleccion);
+    $('seleccion-titulo').textContent = 'Municipio seleccionado: ' + p.municipio;
+    cuerpo.innerHTML = '<div class="nota" style="margin:0">Rezago social ' + esc(p.rezago_social.toLowerCase()) + ' · lugar ' + p.ranking_cobertura + ' de 125 en cobertura total (1 = menor) · ' + miles(p.pob_adulta) + ' adultos</div>' +
+      '<div class="cifras"><div><strong>' + p.sucursales + '</strong>Sucursales</div><div><strong>' + p.cajeros + '</strong>Cajeros</div><div><strong>' + p.corresponsales + '</strong>Corresponsales</div><div><strong>' + fmt(p.ind_total) + '</strong>Indicador</div></div>';
+  }
+  function ranking() {
+    var c = estado.tipo.campo;
+    var lista = props().slice().sort(function (a, b) { return (a[c] - b[c]) || (a.ind_total - b.ind_total); }).slice(0, 10);
+    $('ranking-titulo').textContent = '10 municipios con menor cobertura (' + estado.tipo.nombre + ')';
+    $('ranking').innerHTML = lista.map(function (p) {
+      return '<li><button type="button" data-cve="' + p.cve_mun + '">' + esc(p.municipio) + ' · ' + fmt(p[c]) + '</button></li>';
+    }).join('');
+  }
+
+  // ---- Acciones ----
+  function seleccionar(cve, acercar) {
+    if (!capas[cve]) return false;
+    var anterior = estado.seleccion;
+    estado.seleccion = cve;
+    [anterior, cve].forEach(function (k) { if (k !== null && capas[k]) capas[k].setStyle(estilo(capas[k].feature)); });
+    capas[cve].bringToFront();
+    if (acercar) mapa.fitBounds(capas[cve].getBounds(), { maxZoom: 11, padding: [30, 30] });
+    tarjeta();
+    return true;
+  }
+  function cambiarTipo(id) {
+    var t = TIPOS.filter(function (x) { return x.id === id; })[0];
+    if (!t) return false;
+    estado.tipo = t;
+    Array.prototype.forEach.call(document.querySelectorAll('#tipos .chip'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-id') === id ? 'true' : 'false'); });
+    repintar();
+    return true;
+  }
+  function buscar(texto) {
+    var msg = $('mensaje-busqueda');
+    var q = normaliza(texto);
+    if (!q) { msg.textContent = ''; return false; }
+    var P = props();
+    var exacto = P.filter(function (p) { return normaliza(p.municipio) === q; });
+    var parcial = P.filter(function (p) { return normaliza(p.municipio).indexOf(q) !== -1; });
+    var hallado = exacto.length ? exacto[0] : (parcial.length === 1 ? parcial[0] : null);
+    if (hallado) { msg.textContent = ''; return seleccionar(hallado.cve_mun, true); }
+    msg.textContent = parcial.length > 1 ? 'Hay varios municipios con ese nombre; elige uno de la lista.' : 'No se encontró ese municipio.';
+    return false;
+  }
+  function csv() {
+    var cols = ['cve_mun', 'municipio', 'tipo_poblacion', 'rezago_social', 'pob_adulta', 'sucursales', 'cajeros', 'corresponsales', 'puntos_total', 'ind_sucursales', 'ind_cajeros', 'ind_corresponsales', 'ind_total', 'ranking_cobertura'];
+    var lineas = [cols.join(',')];
+    props().forEach(function (p) {
+      lineas.push(cols.map(function (c) { var v = String(p[c]); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','));
+    });
+    return lineas.join('\r\n');
+  }
+  function descargar() {
+    try {
+      var blob = new Blob(['\uFEFF' + csv()], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'edomex_indicadores.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } catch (e) { aviso('No se pudo generar la descarga en este navegador.'); }
+  }
+  function aviso(texto) { var a = $('aviso'); a.textContent = texto; a.style.display = 'block'; }
+
+  // ---- Inicio ----
+  function iniciar() {
+    if (typeof L === 'undefined') {
+      aviso('No se pudo cargar la biblioteca del mapa. Revisa tu conexión a internet y recarga la página.');
+      $('mapa').style.display = 'none'; $('leyenda').style.display = 'none';
+      return;
+    }
+    $('tipos').innerHTML = TIPOS.map(function (t, i) { return '<button type="button" class="chip" data-id="' + t.id + '" aria-pressed="' + (i === 0) + '">' + t.texto + '</button>'; }).join('');
+    $('lista-municipios').innerHTML = props().map(function (p) { return '<option value="' + esc(p.municipio) + '"></option>'; }).join('');
+    mapa = L.map('mapa', { minZoom: 7, zoomSnap: 0.25, zoomDelta: 0.5 });
+    if (location.protocol === 'file:') {
+      // OpenStreetMap rechaza (error 403) las páginas abiertas como archivo local, porque no envían su origen.
+      aviso('Estás abriendo el archivo desde tu computadora: OpenStreetMap no entrega su fondo a archivos locales. En la página publicada el fondo sí aparece; el mapa de municipios funciona igual.');
+    } else {
+      var fondo = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(mapa);
+      var avisado = false;
+      fondo.on('tileerror', function () { if (!avisado) { avisado = true; aviso('No se pudo cargar el fondo de OpenStreetMap; el mapa de municipios sigue disponible.'); } });
+    }
+    estado.quiebres = quiebres(props().map(function (p) { return p[estado.tipo.campo]; }));
+    capa = L.geoJSON(DATOS, {
+      style: estilo,
+      onEachFeature: function (f, l) {
+        capas[f.properties.cve_mun] = l;
+        l.bindTooltip(textoTooltip(f.properties), { sticky: true });
+        l.on('click', function () { seleccionar(f.properties.cve_mun, false); });
+      }
+    }).addTo(mapa);
+    mapa.fitBounds(capa.getBounds(), { padding: [12, 12] });
+    comparacion(); leyenda(); ranking(); tarjeta();
+
+    $('tipos').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) cambiarTipo(b.getAttribute('data-id')); });
+    $('ranking').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) seleccionar(parseInt(b.getAttribute('data-cve'), 10), true); });
+    $('buscar').addEventListener('change', function () { buscar(this.value); });
+    $('buscar').addEventListener('keydown', function (e) { if (e.key === 'Enter') buscar(this.value); });
+    $('descargar').addEventListener('click', descargar);
+  }
+
+  window.geovisor = { datos: DATOS, seleccionar: seleccionar, cambiarTipo: cambiarTipo, buscar: buscar, csv: csv, estado: estado };
+  iniciar();
+})();
+</script>
+</body>
+</html>

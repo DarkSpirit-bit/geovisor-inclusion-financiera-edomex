@@ -1,0 +1,20 @@
+{
+  "name": "geovisor-inclusion-financiera-edomex",
+  "version": "1.0.0",
+  "description": "Geovisor de inclusión financiera del Estado de México (Reto 150)",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "preparar": "node prep.js 0.1",
+    "construir": "node build.js",
+    "probar": "node test.js",
+    "todo": "node prep.js 0.1 && node build.js && node test.js"
+  },
+  "dependencies": {
+    "jsdom": "^31.3.0",
+    "leaflet": "1.9.4",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3"
+  }
+}
